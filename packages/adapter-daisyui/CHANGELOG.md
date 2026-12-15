@@ -1,5 +1,54 @@
 # @uniskin/daisyui
 
+## 1.4.0
+
+### Minor Changes
+
+- 7ea06e2: Add `ui-calendar`, `ui-rating`, `ui-tree`, `ui-timeline` and `ui-dropzone` with their parts, in vocabulary v1.33.
+
+  All five are CSS only. `ui-calendar` draws a month grid whose day states come from `aria-pressed`, `aria-current`, `data-range`, `data-outside` and `data-marker`; the consumer supplies the dates and the behaviour. `ui-rating` is a read-only star display driven by `--ui-rating-value` (half steps included) or an interactive control built from native radios. `ui-tree` is ARIA tree markup with indentation, expand chevrons from `<details>` or `aria-expanded`, optional connector lines and selected rows. `ui-timeline` is an ordered event list with vertical, horizontal and alternating layouts, intent-coloured markers and RTL support. `ui-dropzone` is a file-drop region whose native file input fills it, with drag-over, invalid and disabled states and a file list row.
+
+  Bootstrap, Flowbite and Radix Themes define all 465 of 465 combinations; shadcn and daisyUI define the new components and fall back to the default style for the rest.
+
+- a906973: Add the disclosure, overlay, toggle and palette surfaces to the CSS vocabulary (vocabulary v1.32): `ui-collapsible` (with its trigger and panel parts), `ui-hover-card` (with its content part), `ui-toggle` and `ui-toggle-group`, and `ui-command` with its input, list, group, heading, item, shortcut and empty-state parts. All are CSS only; the consumer supplies the open, hover, pressed, filtering and keyboard behaviour. Every adapter styles the new components.
+- 05ba669: Add the `ui-info` and `ui-dark` colours to every component that takes a colour, and a `variants` slot in the adapter interface for names of your own (`variants: { save: { … } }` emits `.ui-button.ui-save`).
+- bddb801: Add `ui-scroll-area`, `ui-aspect-ratio`, `ui-carousel` (with its track, slide,
+  prev, next, dots and dot parts) and `ui-menubar` (with `ui-menubar-trigger`)
+  in vocabulary v1.29.
+
+  - `ui-scroll-area` is a bounded scroll region with thin themed scrollbars, a
+    horizontal variant via `data-orientation` and optional edge hints via
+    `data-hints`. It is CSS only; the consumer makes it focusable and labelled.
+  - `ui-aspect-ratio` holds a ratio from `--ui-aspect-ratio` (or the pair
+    `--ui-aspect-w` and `--ui-aspect-h`, default 16 / 9) and crops its media
+    child, or contains it with `data-fit="contain"`.
+  - `ui-carousel` is a horizontal scroll-snap carousel. The track is a native
+    scroller that works without script; `--ui-carousel-peek` shows a sliver of
+    the next slide. Controls and dots are wired by the consumer. Reduced motion
+    turns off its smooth scrolling.
+  - `ui-menubar` is a horizontal application menu bar. Triggers open the
+    existing `ui-dropdown` and `ui-menu` panels, and the open state is shown by
+    `aria-expanded`, with a caret. Keyboard behaviour is the consumer's.
+
+  `ui-navbar-link` now resets button chrome, so a `<button>` can serve as a
+  navigation flyout trigger. `ui-menu-separator` gains a vertical form for
+  `aria-orientation="vertical"`.
+
+  Bootstrap, Flowbite and Radix Themes define every component: `checkAdapter`
+  reports 424 of 424 combinations for each.
+
+- 2303d72: - New `primary` and `primary-foreground` plugin options, and `--primary` /
+  `--primary-foreground` on `uniskin init`, which prints the foreground it picked
+  and its contrast ratio. Unset, each adapter keeps its own colour.
+  - Tailwind utilities now override uniskin rules: they are emitted in a `uniskin`
+    sublayer of `utilities`. **Behaviour change:** a utility such as `bg-blue-600`
+    now also wins over that property's hover and state styles; add `hover:bg-*` or
+    `hover:brightness-90` for hover feedback.
+  - New `data-ui-theme` attribute: token aliases such as `hsl(var(--primary))`
+    resolve again on the element that carries it, so scoped themes reach components.
+  - shadcn: primary and danger hover follow `--ui-primary` / `--ui-danger` (and their
+    `-hover` pins). **Visual change:** the default dark-mode danger hover is lighter.
+
 ## 1.3.0
 
 ### Minor Changes
